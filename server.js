@@ -10,10 +10,10 @@ const PORT = process.env.PORT || 3000;
 const PAYLOAD_DIR = path.join(__dirname, 'payload');
 const MASTER_FILE = path.join(PAYLOAD_DIR, 'master.hta');
 
-// CRITICAL FIX: Serve static files FIRST so index.html loads at root
+// Serve static files FIRST
 app.use(express.static(path.join(__dirname)));
 
-// ROOT REDIRECT: Automatically send visitors to zoom-lure.html
+// ROOT REDIRECT: Fix "Cannot GET /" error
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'zoom-lure.html'));
 });
